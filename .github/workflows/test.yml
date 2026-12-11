@@ -79,7 +79,8 @@ jobs:
       REF: ${{ matrix.obot }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Obot main can require a newer Go patch than the runner has cached.
+      # Building the main Obot CLI requires Go 1.27; the provider itself
+      # continues to support the Go version declared in go.mod.
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: '1.27.x'
