@@ -79,11 +79,11 @@ jobs:
       REF: ${{ matrix.obot }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Building the main Obot CLI requires Go 1.27; the provider itself
-      # continues to support the Go version declared in go.mod.
+      # Obot main can require a newer Go patch than the runner has cached.
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: '1.27.x'
+          check-latest: true
           cache: true
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
